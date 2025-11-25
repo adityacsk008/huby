@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Redirecting…</title>
+
+  <!-- Fallback if JS is disabled: redirect after 1 second -->
+  <meta http-equiv="refresh" content="1; url=https://www.effectivegatecpm.com/d9c3ykv5x2?key=c1258f5d15d95e3394de8c135c0af07d">
+
+  <style>
+    /* Minimal visible page while waiting 1s */
+    html,body { height:100%; margin:0; }
+    body {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family:system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      background:#fff;
+      color:#111;
+    }
+    .msg { text-align:center; font-size:14px; opacity:0.9; }
+    .count { font-weight:700; margin-top:6px; }
+  </style>
+
+  <script>
+    (function() {
+      // Target URL (kept as a constant for easy change)
+      var target = "https://www.effectivegatecpm.com/d9c3ykv5x2?key=c1258f5d15d95e3394de8c135c0af07d";
+
+      // Safety: if somehow target is empty, don't redirect
+      if (!target) return;
+
+      // Show a short countdown (optional) then redirect within ~1 second
+      var delayMs = 1000; // 1000 ms = 1 second
+
+      // Update visible countdown (if present)
+      try {
+        var start = Date.now();
+        var el = null;
+        function tick() {
+          if (!el) el = document.getElementById('sec');
+          if (!el) return;
+          var elapsed = Date.now() - start;
+          var remaining = Math.max(0, Math.ceil((delayMs - elapsed) / 1000));
+          el.textContent = remaining;
+        }
+        // run ticks to keep UI accurate
+        tick();
+        var t = setInterval(tick, 100);
+        // perform redirect after delayMs
+        setTimeout(function() {
+          clearInterval(t);
+          // replace() avoids creating a history entry
+          window.location.replace(target);
+        }, delayMs);
+      } catch (e) {
+        // if anything fails, still attempt redirect after delay
+        setTimeout(function(){ window.location.replace(target); }, delayMs);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="msg">
+    Redirecting — please wait <span class="count"><span id="sec">1</span>s</span>…
+    <div style="font-size:12px;opacity:0.7;margin-top:6px;">
+      If you are not redirected, <a href="https://www.effectivegatecpm.com/d9c3ykv5x2?key=c1258f5d15d95e3394de8c135c0af07d">click here</a>.
+    </div>
+  </div>
+
+  <!-- noscript fallback for users with JS disabled -->
+  <noscript>
+    <meta http-equiv="refresh" content="1; url=https://www.effectivegatecpm.com/d9c3ykv5x2?key=c1258f5d15d95e3394de8c135c0af07d">
+    <div style="position:fixed;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;background:#fff;">
+      <div style="text-align:center;">
+        Redirecting… If not, <a href="https://www.effectivegatecpm.com/d9c3ykv5x2?key=c1258f5d15d95e3394de8c135c0af07d">click here</a>.
+      </div>
+    </div>
+  </noscript>
+</body>
+</html>
